@@ -1,0 +1,17 @@
+name: Verify split HTML
+on:
+  push:
+    branches: [twinkle-connection-test]
+    paths: ['.github/workflows/verify-split.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and compare
+        run: |
+          cat transfer-test/part-000.txt transfer-test/part-large.txt transfer-test/part-1000000.txt transfer-test/part-1800000.txt transfer-test/part-2600000.txt transfer-test/part-3400000.txt transfer-test/part-4200000.txt > /tmp/reassembled.html
+          cmp index.html /tmp/reassembled.html
+          sha256sum index.html /tmp/reassembled.html
