@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-10T23:13:30+09:00",
+  "main": {
+    "version": "4.98",
+    "blob": "118bf1628f23ceeab5e3a4a3f940a9cd955193eb"
+  },
+  "test": {
+    "version": "4.98",
+    "blob": "118bf1628f23ceeab5e3a4a3f940a9cd955193eb",
+    "workflow_run": 48562621397,
+    "conclusion": "success"
+  },
+  "library": {
+    "formal_candidate": null,
+    "working_candidate": "working_v4.98_brand_integrated.html",
+    "integrated_release_evidence": "not found",
+    "hash": "not verified"
+  },
+  "public_site": "fetch failed",
+  "decision": "hold",
+  "last_notified_release": null
+}
