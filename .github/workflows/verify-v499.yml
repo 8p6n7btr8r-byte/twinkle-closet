@@ -1,0 +1,17 @@
+name: Verify v4.99 candidate
+on:
+  push:
+    branches: [twinkle-connection-test]
+    paths: ['.github/workflows/verify-v499.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cat release-v499/part-*.txt > /tmp/candidate.html
+          wc -c /tmp/candidate.html
+          sha256sum /tmp/candidate.html
+          echo '79ebc2c6c080be86fdad195e3275ba3eb9fdbfe7048e3015803edb16358ad539  /tmp/candidate.html' | sha256sum -c -
