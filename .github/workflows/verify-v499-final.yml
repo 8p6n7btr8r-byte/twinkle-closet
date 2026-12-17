@@ -1,0 +1,30 @@
+name: Verify v4.99 final
+on:
+  push:
+    branches: [twinkle-connection-test]
+    paths: ['.github/workflows/verify-v499-final.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble and verify
+        run: |
+          python - <<'PY'
+          import pathlib, base64, gzip, hashlib
+          p = pathlib.Path('release-v4.99-final')
+          parts = sorted(p.glob('part-*.b64'))
+          assert [x.name for x in parts] == [f'part-{i:02}.b64' for i in range(19)]
+          raw = gzip.decompress(b''.join(base64.b64decode(x.read_bytes().strip(), validate=True) for x in parts))
+          digest = hashlib.sha256(raw).hexdigest()
+          print(len(raw), digest)
+          assert len(raw) == 5876697
+          assert digest == 'ab844680c054a55c15bffd914f97e104251666d6156f1d64f2304c07885bdccd'
+          pathlib.Path('verified-index.html').write_bytes(raw)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-v499
+          path: verified-index.html
